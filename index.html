@@ -4,25 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christ Emergency Help</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff0000">
 <link rel="stylesheet" href="style.css">
-<div class="box">
-  <h1>🚨 Danger Alert</h1>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d32f2f">
+</head>
+<body>
 
-  <textarea id="danger" placeholder="Type your danger here..."></textarea>
-  <button id="sendBtn" onclick="sendAlert()">SEND TO ALL MY CONTACTS</button>
-  <p id="status"></p>
+<h1>🚨 Christ Emergency Help</h1>
 
-  <hr>
-  <h2>My Emergency Contacts</h2>
-  <input id="name" placeholder="Name e.g. Mama">
-  <input id="phone" placeholder="Phone e.g. 08031234567" type="tel">
-  <button onclick="addContact()">Add Contact</button>
-
-  <ul id="list"></ul>
-  <p class="small">Make sure your GPS / Location is ON so they can find you on Google Maps.</p>
+<div id="authBox">
+  <h2>Login</h2>
+  <input id="email" placeholder="Email" type="email">
+  <input id="password" placeholder="Password" type="password">
+  <button onclick="register()">Register</button>
+  <button onclick="login()">Login</button>
+  <button onclick="logout()">Logout</button>
+  <p id="userStatus">Not logged in</p>
 </div>
+
+<h2>My Info</h2>
+<input id="myName" placeholder="My name">
+<input id="myPhone" placeholder="My phone number" type="tel">
+<button onclick="saveMyInfo()">Save My Info</button>
+
+<h2>My Emergency Contacts</h2>
+<input id="contactName" placeholder="Contact name">
+<input id="contactPhone" placeholder="Contact phone" type="tel">
+<button onclick="addContact()">Add Contact</button>
+<div id="list"></div>
+
+<h2>Danger Message</h2>
+<textarea id="message" placeholder="Write danger message...">I dey danger, abeg come help me!</textarea>
+<button id="sendBtn" onclick="sendAlert()">🚨 SEND ALERT</button>
+<button onclick="stopLive()">Stop Live Location</button>
+<p id="liveStatus"></p>
+
+<h2>Live Alerts</h2>
+<div id="liveAlerts">Login to see alerts</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
