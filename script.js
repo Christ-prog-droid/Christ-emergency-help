@@ -49,3 +49,6 @@ function sendAlert(){
 }
 
 show();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
