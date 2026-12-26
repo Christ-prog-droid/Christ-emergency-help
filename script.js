@@ -86,6 +86,23 @@ async function sendAlert(){
     });
     alertId = doc.id;
     liveStatus.textContent = '🔴 LIVE location sharing ON';
+        const text = `🚨 ${myName.value.trim()} dey danger! ${msg} My location: ${map} Call me: +234${myPhone.value.trim()}`;
+
+    try {
+      const smsRes = await fetch("/api/send-sms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          numbers: contacts.map(c => c.phone),
+          message: text
+        })
+      });
+      const smsData = await smsRes.json();
+      console.log("Sendchamp:", smsData);
+      alert(smsRes.ok ? "SMS sent automatic ✅" : "SMS failed: " + JSON.stringify(smsData));
+    } catch(e) {
+      alert("SMS error: " + e.message);
+    }
 
     // Automatic update every time victim moves
     watchId = navigator.geolocation.watchPosition(p=>{
@@ -96,10 +113,6 @@ async function sendAlert(){
         time: firebase.firestore.FieldValue.serverTimestamp()
       });
     }, e=>console.log(e), {enableHighAccuracy:true});
-
-    const numbers = contacts.map(c=>c.phone).join(',');
-    const text = `DANGER ALERT!\nI am ${myName.value}\n${msg}\nCall me: ${myPhone.value}\nFind me here: ${map}\nLive tracking don start for app`;
-    window.location.href = `sms:${numbers}?body=${encodeURIComponent(text)}`;
 
   }, ()=>alert('Allow location permission'), {enableHighAccuracy:true});
 }
