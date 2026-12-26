@@ -1,0 +1,10 @@
+body{font-family:Arial,sans-serif;background:#fff1f1;margin:0;padding:16px}
+.box{max-width:500px;margin:auto;background:white;padding:20px;border-radius:16px}
+h1{color:red;text-align:center}
+textarea,input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+textarea{height:110px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#222;color:white;font-size:16px;margin:6px 0}
+#sendBtn{background:red;font-weight:bold;font-size:18px;padding:18px}
+li{display:flex;justify-content:space-between;background:#f5f5f5;padding:12px;margin:8px 0;border-radius:10px}
+li button{width:auto;background:red;padding:6px 12px}
+.small{text-align:center;color:#555}
