@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christ Emergency Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+  <h1>🚨 Danger Alert</h1>
+
+  <textarea id="danger" placeholder="Type your danger here..."></textarea>
+  <button id="sendBtn" onclick="sendAlert()">SEND TO ALL MY CONTACTS</button>
+  <p id="status"></p>
+
+  <hr>
+  <h2>My Emergency Contacts</h2>
+  <input id="name" placeholder="Name e.g. Mama">
+  <input id="phone" placeholder="Phone e.g. 08031234567" type="tel">
+  <button onclick="addContact()">Add Contact</button>
+
+  <ul id="list"></ul>
+  <p class="small">Make sure your GPS / Location is ON so they can find you on Google Maps.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
