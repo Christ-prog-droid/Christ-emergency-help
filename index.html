@@ -15,19 +15,27 @@
 <h1>🚨 Christ Emergency Help</h1>
 
 <div id="authBox">
-  <h2>Login</h2>
-  <input id="email" placeholder="Email" type="email">
-  <input id="password" placeholder="Password" type="password">
-  <button onclick="register()">Register</button>
-  <button onclick="login()">Login</button>
-  <button onclick="logout()">Logout</button>
-  <p id="userStatus">Not logged in</p>
+<h2>Login</h2>
+<input id="email" placeholder="Email" type="email">
+<input id="password" placeholder="Password" type="password">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+<p id="userStatus">Not logged in</p>
 </div>
 
 <h2>My Info</h2>
 <input id="myName" placeholder="My name">
-<input id="myPhone" placeholder="My phone number" type="tel">
+<div style="display:flex;align-items:center;gap:5px;">
+<span style="font-weight:bold;">+234</span>
+<input id="myPhone" placeholder="90xxxxxxxx" type="tel" style="flex:1;">
+</div>
+
 <button onclick="saveMyInfo()">Save My Info</button>
+<div style="display:flex;align-items:center;gap:5px;">
+<span style="font-weight:bold;">+234</span>
+<input id="contactPhone" placeholder="90xxxxxxxx" type="tel" style="flex:1;">
+</div>
 
 <h2>My Emergency Contacts</h2>
 <input id="contactName" placeholder="Contact name">
