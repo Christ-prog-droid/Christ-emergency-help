@@ -98,7 +98,7 @@ async function sendAlert(){
         })
       });
       const smsData = await smsRes.json();
-      console.log("Sendchamp:", smsData);
+      console.log("android texter:", smsData);
       alert(smsRes.ok ? "SMS sent automatic ✅" : "SMS failed: " + JSON.stringify(smsData));
     } catch(e) {
       alert("SMS error: " + e.message);
