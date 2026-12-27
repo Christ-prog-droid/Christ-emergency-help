@@ -15,7 +15,10 @@ export default async function handler(req, res) {
     if (!p.startsWith("234")) p = "234" + p;
     return "+" + p;
   });
-
+  const message = `🚨 ${name} dey danger! I dey danger, abeg come help me!
+  My location:
+  https://www.google.com/maps?q=${lat},${lng}
+  Call me: ${phone}`;
   try {
     const response = await fetch(
       "https://androidtexter.com/api/messages/broadcast",
@@ -23,7 +26,7 @@ export default async function handler(req, res) {
         method: "POST",
         headers: {
           "X-API-Key": process.env.ANDROIDTEXTER_API_KEY,
-          "Content-Type": "application/json",
+          body: JSON.stringify({ phones, message: fixedMessage }),
         },
         body: JSON.stringify({ phones, message }),
       }
